@@ -339,8 +339,10 @@ public class DashboardKasir extends javax.swing.JFrame {
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblTitle.setText("Dashboard Kasir");
 
+        lblUser.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblUser.setText("Kasir: user");
 
+        btnLogout.setBackground(new java.awt.Color(255, 102, 102));
         btnLogout.setText("Logout");
         btnLogout.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -390,6 +392,7 @@ public class DashboardKasir extends javax.swing.JFrame {
 
         txtJumlah.setText("1");
 
+        btnTambahItem.setBackground(new java.awt.Color(102, 255, 102));
         btnTambahItem.setText("Tambah Item");
         btnTambahItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -397,6 +400,7 @@ public class DashboardKasir extends javax.swing.JFrame {
             }
         });
 
+        btnHapusItem.setBackground(new java.awt.Color(255, 0, 0));
         btnHapusItem.setText("Hapus Item");
         btnHapusItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -449,6 +453,7 @@ public class DashboardKasir extends javax.swing.JFrame {
         txtKembalian.setEditable(false);
         txtKembalian.setText("0");
 
+        btnResetSewa.setBackground(new java.awt.Color(255, 102, 102));
         btnResetSewa.setText("Reset");
         btnResetSewa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -456,6 +461,7 @@ public class DashboardKasir extends javax.swing.JFrame {
             }
         });
 
+        btnSimpanSewa.setBackground(new java.awt.Color(51, 255, 51));
         btnSimpanSewa.setText("Simpan Peminjaman");
         btnSimpanSewa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -799,6 +805,7 @@ public class DashboardKasir extends javax.swing.JFrame {
 
         lblNoHpPelanggan.setText("No HP");
 
+        btnTambahPelanggan.setBackground(new java.awt.Color(102, 255, 102));
         btnTambahPelanggan.setText("Tambah");
         btnTambahPelanggan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -813,6 +820,7 @@ public class DashboardKasir extends javax.swing.JFrame {
             }
         });
 
+        btnHapusPelanggan.setBackground(new java.awt.Color(255, 102, 102));
         btnHapusPelanggan.setText("Hapus");
         btnHapusPelanggan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

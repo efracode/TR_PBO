@@ -269,8 +269,10 @@ public class DashboardAdmin extends javax.swing.JFrame {
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblTitle.setText("Dashboard Admin");
 
+        lblUser.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblUser.setText("Admin: admin");
 
+        btnLogout.setBackground(new java.awt.Color(255, 102, 102));
         btnLogout.setText("Logout");
         btnLogout.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -293,6 +295,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
 
         lblStok.setText("Stok");
 
+        btnTambah.setBackground(new java.awt.Color(102, 255, 102));
         btnTambah.setText("Tambah");
         btnTambah.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -307,6 +310,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
             }
         });
 
+        btnHapus.setBackground(new java.awt.Color(255, 102, 102));
         btnHapus.setText("Hapus");
         btnHapus.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -573,6 +577,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
 
         cbRoleUser.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "admin", "kasir" }));
 
+        btnTambahUser.setBackground(new java.awt.Color(102, 255, 102));
         btnTambahUser.setText("Tambah");
         btnTambahUser.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -587,6 +592,7 @@ public class DashboardAdmin extends javax.swing.JFrame {
             }
         });
 
+        btnHapusUser.setBackground(new java.awt.Color(255, 102, 102));
         btnHapusUser.setText("Hapus");
         btnHapusUser.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
