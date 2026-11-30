@@ -24,8 +24,57 @@ public class Login extends javax.swing.JFrame {
      */
     public Login() {
         initComponents();
+        applyTheme();
         defaultEchoChar = txtPassword.getEchoChar();
         getRootPane().setDefaultButton(btnLogin);
+    }
+
+    private void applyTheme() {
+        java.awt.Color primaryGreen = new java.awt.Color(0x80, 0x91, 0x7B);
+        java.awt.Color accentBrown = new java.awt.Color(0x78, 0x66, 0x5A);
+        java.awt.Color accentBrownDark = new java.awt.Color(0x5E, 0x4F, 0x45);
+        java.awt.Color secondaryCream = new java.awt.Color(0xEE, 0xDE, 0xCD);
+        java.awt.Color textDark = new java.awt.Color(0x23, 0x1F, 0x1C);
+
+        getContentPane().setBackground(primaryGreen);
+
+        lblTitle.setForeground(textDark);
+        lblUsername.setForeground(textDark);
+        lblPassword.setForeground(textDark);
+        chkShowPassword.setOpaque(false);
+        chkShowPassword.setForeground(textDark);
+
+        javax.swing.border.Border fieldBorder = javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(accentBrown, 1),
+                javax.swing.BorderFactory.createEmptyBorder(3, 6, 3, 6)
+        );
+        for (javax.swing.JTextField field : new javax.swing.JTextField[]{txtUsername, txtPassword}) {
+            field.setBackground(secondaryCream);
+            field.setForeground(textDark);
+            field.setCaretColor(textDark);
+            field.setBorder(fieldBorder);
+        }
+
+        javax.swing.border.Border btnBorder = javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(accentBrownDark, 1),
+                javax.swing.BorderFactory.createEmptyBorder(4, 10, 4, 10)
+        );
+        btnLogin.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+        btnLogin.setOpaque(true);
+        btnLogin.setBackground(accentBrown);
+        btnLogin.setForeground(java.awt.Color.WHITE);
+        btnLogin.setFocusPainted(false);
+        btnLogin.setBorder(btnBorder);
+
+        btnReset.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+        btnReset.setOpaque(true);
+        btnReset.setBackground(secondaryCream);
+        btnReset.setForeground(textDark);
+        btnReset.setFocusPainted(false);
+        btnReset.setBorder(btnBorder);
+
+        pack();
+        setLocationRelativeTo(null);
     }
 
     private void prosesLogin() {
@@ -113,7 +162,7 @@ public class Login extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Login");
-        setAlwaysOnTop(true);
+        setAutoRequestFocus(false);
         setResizable(false);
 
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -131,7 +180,6 @@ public class Login extends javax.swing.JFrame {
             }
         });
 
-        btnLogin.setBackground(new java.awt.Color(51, 255, 102));
         btnLogin.setText("Login");
         btnLogin.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -139,7 +187,6 @@ public class Login extends javax.swing.JFrame {
             }
         });
 
-        btnReset.setBackground(new java.awt.Color(255, 102, 102));
         btnReset.setText("Reset");
         btnReset.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

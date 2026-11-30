@@ -50,6 +50,7 @@ public class DashboardKasir extends javax.swing.JFrame {
 
     public DashboardKasir(String username) {
         initComponents();
+        applyTheme();
         String namaUser = (username == null || username.trim().isEmpty()) ? "user" : username;
         lblUser.setText("Kasir: " + namaUser);
 
@@ -84,6 +85,237 @@ public class DashboardKasir extends javax.swing.JFrame {
         loadMasterData();
         loadSewaAktif();
         loadTransaksi();
+    }
+
+    private void applyTheme() {
+        java.awt.Color primaryGreen = new java.awt.Color(0x80, 0x91, 0x7B);
+        java.awt.Color accentBrown = new java.awt.Color(0x78, 0x66, 0x5A);
+        java.awt.Color accentBrownDark = new java.awt.Color(0x5E, 0x4F, 0x45);
+        java.awt.Color secondaryCream = new java.awt.Color(0xEE, 0xDE, 0xCD);
+        java.awt.Color creamReadOnly = new java.awt.Color(0xDF, 0xCE, 0xBD);
+        java.awt.Color textDark = new java.awt.Color(0x23, 0x1F, 0x1C);
+        java.awt.Color dangerRed = new java.awt.Color(0xA9, 0x4E, 0x4E);
+
+        getContentPane().setBackground(primaryGreen);
+        styleComponentTree(getContentPane(), primaryGreen, accentBrown, accentBrownDark,
+                secondaryCream, creamReadOnly, textDark, dangerRed);
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    private void styleComponentTree(java.awt.Component comp, java.awt.Color primaryGreen,
+            java.awt.Color accentBrown, java.awt.Color accentBrownDark,
+            java.awt.Color secondaryCream, java.awt.Color creamReadOnly,
+            java.awt.Color textDark, java.awt.Color dangerRed) {
+        if (comp instanceof javax.swing.JTabbedPane tabPane) {
+            tabPane.setBackground(primaryGreen);
+            tabPane.setForeground(java.awt.Color.WHITE);
+            tabPane.setOpaque(true);
+            tabPane.setUI(new javax.swing.plaf.basic.BasicTabbedPaneUI() {
+                @Override
+                protected void installDefaults() {
+                    super.installDefaults();
+                    tabAreaInsets = new java.awt.Insets(4, 6, 0, 6);
+                    tabInsets = new java.awt.Insets(6, 14, 6, 14);
+                    selectedTabPadInsets = new java.awt.Insets(2, 2, 2, 2);
+                    contentBorderInsets = new java.awt.Insets(2, 2, 2, 2);
+                }
+
+                @Override
+                protected void paintTabArea(java.awt.Graphics g, int tabPlacement, int selectedIndex) {
+                    g.setColor(primaryGreen);
+                    g.fillRect(0, 0, tabPane.getWidth(), calculateTabAreaHeight(tabPlacement, runCount, maxTabHeight));
+                    super.paintTabArea(g, tabPlacement, selectedIndex);
+                }
+
+                @Override
+                protected void paintTabBackground(java.awt.Graphics g, int tabPlacement, int tabIndex,
+                        int x, int y, int w, int h, boolean isSelected) {
+                    g.setColor(isSelected ? accentBrown : accentBrownDark);
+                    g.fillRect(x, y, w, h);
+                    if (isSelected) {
+                        g.setColor(secondaryCream);
+                        g.fillRect(x, y, w, 3);
+                    }
+                }
+
+                @Override
+                protected void paintTabBorder(java.awt.Graphics g, int tabPlacement, int tabIndex,
+                        int x, int y, int w, int h, boolean isSelected) {
+                    g.setColor(accentBrown);
+                    g.drawRect(x, y, w - 1, h - 1);
+                }
+
+                @Override
+                protected void paintContentBorder(java.awt.Graphics g, int tabPlacement, int selectedIndex) {
+                    java.awt.Insets insets = tabPane.getInsets();
+                    int tabAreaH = calculateTabAreaHeight(tabPlacement, runCount, maxTabHeight);
+                    int x = insets.left;
+                    int y = insets.top + tabAreaH;
+                    int w = tabPane.getWidth() - insets.left - insets.right;
+                    int h = tabPane.getHeight() - insets.top - insets.bottom - tabAreaH;
+                    g.setColor(accentBrown);
+                    g.drawRect(x, y, w - 1, h - 1);
+                    g.drawRect(x + 1, y + 1, Math.max(0, w - 3), Math.max(0, h - 3));
+                }
+
+                @Override
+                protected void paintText(java.awt.Graphics g, int tabPlacement, java.awt.Font font,
+                        java.awt.FontMetrics metrics, int tabIndex, String title,
+                        java.awt.Rectangle textRect, boolean isSelected) {
+                    g.setFont(isSelected ? font.deriveFont(java.awt.Font.BOLD) : font);
+                    g.setColor(isSelected ? java.awt.Color.WHITE : secondaryCream);
+                    g.drawString(title, textRect.x, textRect.y + metrics.getAscent());
+                }
+
+                @Override
+                protected void paintFocusIndicator(java.awt.Graphics g, int tabPlacement,
+                        java.awt.Rectangle[] rects, int tabIndex, java.awt.Rectangle iconRect,
+                        java.awt.Rectangle textRect, boolean isSelected) {
+                }
+            });
+        } else if (comp instanceof javax.swing.JScrollPane sp) {
+            sp.setBackground(secondaryCream);
+            sp.getViewport().setBackground(secondaryCream);
+            sp.getViewport().setOpaque(true);
+            sp.setBorder(javax.swing.BorderFactory.createLineBorder(accentBrown, 1));
+        } else if (comp instanceof javax.swing.JTable table) {
+            table.setBackground(secondaryCream);
+            table.setForeground(textDark);
+            table.setGridColor(accentBrown);
+            table.setShowGrid(true);
+            table.setFillsViewportHeight(true);
+            table.setSelectionBackground(accentBrown);
+            table.setSelectionForeground(java.awt.Color.WHITE);
+            table.setRowHeight(Math.max(table.getRowHeight(), 24));
+
+            javax.swing.UIDefaults tableDefaults = new javax.swing.UIDefaults();
+            tableDefaults.put("Table.background", secondaryCream);
+            tableDefaults.put("Table.alternateRowColor", secondaryCream);
+            tableDefaults.put("Table[Enabled+Selected].textBackground", accentBrown);
+            tableDefaults.put("Table[Enabled+Selected].textForeground", java.awt.Color.WHITE);
+            table.putClientProperty("Nimbus.Overrides", tableDefaults);
+            table.putClientProperty("Nimbus.Overrides.InheritDefaults", Boolean.TRUE);
+
+            javax.swing.table.JTableHeader header = table.getTableHeader();
+            if (header != null) {
+                header.setReorderingAllowed(false);
+                header.setBackground(accentBrown);
+                header.setDefaultRenderer((tbl, value, isSelected, hasFocus, row, col) -> {
+                    javax.swing.JLabel lbl = new javax.swing.JLabel(value == null ? "" : value.toString());
+                    lbl.setOpaque(true);
+                    lbl.setBackground(accentBrown);
+                    lbl.setForeground(java.awt.Color.WHITE);
+                    lbl.setFont(tbl.getFont().deriveFont(java.awt.Font.BOLD));
+                    lbl.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+                    lbl.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                            javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 1, accentBrownDark),
+                            javax.swing.BorderFactory.createEmptyBorder(5, 8, 5, 8)
+                    ));
+                    return lbl;
+                });
+            }
+        } else if (comp instanceof javax.swing.JSeparator sep) {
+            sep.setForeground(accentBrown);
+            sep.setBackground(accentBrown);
+            sep.setUI(new javax.swing.plaf.basic.BasicSeparatorUI() {
+                @Override
+                public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+                    g.setColor(accentBrown);
+                    g.fillRect(0, 0, c.getWidth(), 2);
+                }
+            });
+        } else if (comp instanceof javax.swing.JPanel panel) {
+            panel.setBackground(primaryGreen);
+            panel.setOpaque(true);
+        } else if (comp instanceof javax.swing.JLabel label) {
+            label.setForeground(textDark);
+        } else if (comp instanceof javax.swing.JCheckBox chk) {
+            chk.setOpaque(false);
+            chk.setForeground(textDark);
+        } else if (comp instanceof javax.swing.JTextField field) {
+            field.setBackground(field.isEditable() ? secondaryCream : creamReadOnly);
+            field.setForeground(textDark);
+            field.setCaretColor(textDark);
+            field.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                    javax.swing.BorderFactory.createLineBorder(accentBrown, 1),
+                    javax.swing.BorderFactory.createEmptyBorder(3, 6, 3, 6)
+            ));
+        } else if (comp instanceof javax.swing.JComboBox<?> combo) {
+            combo.setBackground(secondaryCream);
+            combo.setForeground(textDark);
+            combo.setBorder(javax.swing.BorderFactory.createLineBorder(accentBrown, 1));
+            combo.setUI(new javax.swing.plaf.basic.BasicComboBoxUI() {
+                @Override
+                public void paintCurrentValueBackground(java.awt.Graphics g, java.awt.Rectangle bounds, boolean hasFocus) {
+                    g.setColor(secondaryCream);
+                    g.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+                }
+
+                @Override
+                protected javax.swing.JButton createArrowButton() {
+                    javax.swing.plaf.basic.BasicArrowButton arrowBtn = new javax.swing.plaf.basic.BasicArrowButton(
+                            javax.swing.SwingConstants.SOUTH,
+                            accentBrown,
+                            accentBrownDark,
+                            java.awt.Color.WHITE,
+                            accentBrownDark
+                    );
+                    arrowBtn.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 1, 0, 0, accentBrownDark));
+                    return arrowBtn;
+                }
+            });
+            combo.setRenderer(new javax.swing.DefaultListCellRenderer() {
+                @Override
+                public java.awt.Component getListCellRendererComponent(javax.swing.JList<?> list, Object value,
+                        int index, boolean isSelected, boolean cellHasFocus) {
+                    javax.swing.JLabel lbl = (javax.swing.JLabel) super.getListCellRendererComponent(
+                            list, value, index, isSelected, cellHasFocus);
+                    lbl.setOpaque(true);
+                    lbl.setBackground(isSelected ? accentBrown : secondaryCream);
+                    lbl.setForeground(isSelected ? java.awt.Color.WHITE : textDark);
+                    lbl.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 8, 4, 8));
+                    return lbl;
+                }
+            });
+            if (combo.isEditable() && combo.getEditor().getEditorComponent() instanceof javax.swing.JTextField ed) {
+                ed.setBackground(secondaryCream);
+                ed.setForeground(textDark);
+                ed.setCaretColor(textDark);
+                ed.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 6, 3, 6));
+            }
+            return;
+        } else if (comp instanceof javax.swing.JButton btn) {
+            String txt = btn.getText() == null ? "" : btn.getText().trim().toLowerCase();
+            java.awt.Color bg;
+            java.awt.Color fg;
+            if (txt.contains("hapus") || txt.contains("logout")) {
+                bg = dangerRed;
+                fg = java.awt.Color.WHITE;
+            } else if (txt.startsWith("tambah") || txt.startsWith("simpan") || txt.startsWith("proses")) {
+                bg = accentBrown;
+                fg = java.awt.Color.WHITE;
+            } else {
+                bg = secondaryCream;
+                fg = textDark;
+            }
+            btn.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+            btn.setOpaque(true);
+            btn.setBackground(bg);
+            btn.setForeground(fg);
+            btn.setFocusPainted(false);
+            btn.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                    javax.swing.BorderFactory.createLineBorder(accentBrownDark, 1),
+                    javax.swing.BorderFactory.createEmptyBorder(4, 10, 4, 10)
+            ));
+        }
+
+        if (comp instanceof java.awt.Container container) {
+            for (java.awt.Component child : container.getComponents()) {
+                styleComponentTree(child, primaryGreen, accentBrown, accentBrownDark,
+                        secondaryCream, creamReadOnly, textDark, dangerRed);
+            }
+        }
     }
     
     private void loadData() {
